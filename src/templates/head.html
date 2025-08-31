@@ -59,6 +59,8 @@
         <div class='navbar-nav'>
             <a aria-label='{{ 'Go to dashboard'|trans }}' class='nav-item nav-link {{ scriptName == 'dashboard.php' ? 'active' }}'
                 href='dashboard.php' title='{{ 'Go to dashboard'|trans }}'><i class='fas fa-house'></i></a>
+            <a class='nav-item nav-link {{ scriptName == 'scheduler.php' ? 'active' }}'
+                href='scheduler.php'>{{ 'Scheduler'|trans }}</a>
             <div class='nav-item dropdown'>
               {% if App.devMode -%}
                 <!-- [html-validate-disable-next prefer-native-element: using a button here will mess up the navbar] -->
@@ -100,8 +102,7 @@
                 <a class='dropdown-item {{ scriptName == 'resources-status.php' ? 'active' }} {{ not App.Teams.teamArr.users_canwrite_resources_status and not App.Users.isAdmin ? 'disabled' }}' href='resources-status.php'>{{ 'Resources status'|trans }}</a>
               </div>
             </div>
-            <a class='nav-item nav-link {{ scriptName == 'scheduler.php' ? 'active' }}'
-                href='scheduler.php'>{{ 'Scheduler'|trans }}</a>
+            
 
             {% if not App.Session.has('is_anon') %}
             <a class='nav-item nav-link {{ scriptName == 'team.php' ? 'active' }}'
